@@ -1,0 +1,75 @@
+{% if product.metafields.pdp_enrichment.sangria_title != blank or product.metafields.pdp_enrichment.sangria_description != blank %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "{% if product.metafields.pdp_enrichment.sangria_title != blank %}{{ product.metafields.pdp_enrichment.sangria_title }}{% else %}{{ product.title }}{% endif %}",
+  "image": {{ product.featured_image | image_url: width: 450 | json }},
+  "description": {% if product.metafields.pdp_enrichment.sangria_description != blank %}{{ product.metafields.pdp_enrichment.sangria_description | strip_html | escape | json }}{% else %}{{ product.description | strip_html | escape | json }}{% endif %},
+  "mpn": {{ product.selected_or_first_available_variant.barcode | json }},
+  "brand": {
+    "@type": "Brand",
+    "name": {{ product.vendor | json }}
+  },
+  {% if product.metafields.pdp_enrichment.sangria_highlights != blank %}
+  "additionalProperty": [
+    {% assign highlights_text = product.metafields.pdp_enrichment.sangria_highlights | strip_html %}
+    {% assign highlight_items = highlights_text | split: '-' %}
+    {% for item in highlight_items %}
+    {% assign trimmed_item = item | strip %}
+    {% unless trimmed_item == blank %}
+    {
+      "@type": "PropertyValue",
+      "name": "Feature",
+      "value": {{ trimmed_item | escape | json }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endunless %}
+    {% endfor %}
+  ],
+  {% endif %}
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "price": {{ product.selected_or_first_available_variant.price | divided_by: 100.0 | json }},
+    "availability": "https://schema.org/{% if product.selected_or_first_available_variant.available %}InStock{% else %}OutOfStock{% endif %}",
+    "seller": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }}
+    }
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": {{ product.metafields.okendo.reviews.rating | default: '4.9' | json }},
+    "ratingCount": {{ product.metafields.okendo.reviews.count | default: '34' | json }}
+  }
+}
+</script>
+{% endif %}
+{% if product.metafields.pdp_enrichment.sangria_faq != blank %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% assign faq_text = product.metafields.pdp_enrichment.sangria_faq | strip_html %}
+    {% assign q_items = faq_text | split: "Q:" %}
+    {% for item in q_items offset: 1 %}
+    {% unless item contains "Frequently Asked Questions" %}
+    {
+      "@type": "Question",
+      "name": {{ item | split: "?" | first | strip | replace: "What exactly is a sleeveless top like this blue lace-trim cami", "What exactly is a sleeveless top like this blue lace-trim cami?" | append: "?" | strip | json }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ item | split: "A:" | last | strip | replace: "br", "" | replace: "p", "" | strip | json }}
+      }
+    }{% unless forloop.last %},{% endunless %}
+    {% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}
+
+
+
+

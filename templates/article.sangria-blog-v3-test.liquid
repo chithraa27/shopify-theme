@@ -1,0 +1,44 @@
+{{- 'article.sangria-blog-v3.css' | asset_url | stylesheet_tag: preload: true -}}
+<script type="module" src="{{ 'article.sangria-blog-v3.js' | asset_url }}"></script>
+
+<!-- Blog Article Content -->
+{{ article.content }} <!-- Placeholder to dynamically render the blog content from CMS or backend -->
+
+<!-- Shopify Integration Section -->
+<div id="nextjs-articles">
+  <!-- Cart Drawer UI -->
+  <div id="sg-cart-drawer" class="fixed top-0 right-0 h-full w-0 bg-white shadow-lg z-50 overflow-hidden transition-all duration-300">
+    <div class="p-4 flex flex-col h-full">
+      <!-- Header Section -->
+      <div class="flex justify-between items-center mb-4 border-b pb-4">
+        <h2 class="text-xl font-bold">Your Cart</h2>
+        <button id="sg-close-cart" class="p-2">✖</button> <!-- Close drawer -->
+      </div>
+      <!-- Cart Items Will Render Here -->
+      <div id="sg-cart-items" class="flex-grow overflow-y-auto"></div>
+
+      <!-- Subtotal & Checkout -->
+      <div class="border-t pt-4 mt-auto">
+        <div class="flex justify-between mb-4">
+          <span class="font-semibold">Subtotal:</span>
+          <span id="sg-cart-subtotal" class="font-bold">$0.00</span>
+        </div>
+        <p style="font-weight: bold; color: gray; padding: 1rem !important;">Taxes Calculated at Checkout:</p>
+        <a href="/checkout" id="sg-checkout-button" class="block text-center w-full bg-gray-900 text-white py-3 rounded-full hover:bg-gray-800 transition-colors duration-200">
+          Checkout
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Dark overlay background when cart is open -->
+  <div id="sg-cart-overlay" class="fixed inset-0 bg-black opacity-0 pointer-events-none transition-opacity duration-300 z-40"></div>
+</div>
+
+<!-- Quick view Code -->
+<div id="sg-quick-view-modal" class="fixed inset-0 bg-black/50 z-[1000] flex justify-center items-center hidden">
+  <div class="relative bg-white w-[90%] max-w-5xl rounded-xl p-6 overflow-auto max-h-[90vh]">
+    <button id="sg-quick-view-close" class="absolute top-3 right-3 text-2xl font-bold">×</button>
+    <div id="sg-quick-view-content" class="w-full flex flex-col md:flex-row gap-8"></div>
+  </div>
+</div>

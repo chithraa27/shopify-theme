@@ -1,0 +1,75 @@
+<script type="application/ld+json" id="yoast-schema-graph">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ shop.url }}/#/schema/organization/1",
+      "url": "{{ shop.url }}",
+      "name": "{{ shop.name }}",
+      "alternateName": "{{ shop.name }}",
+      "logo": {
+        "@id": "https:{{ shop.brand.logo | image_url }}"
+      },
+      "image": [
+        {
+          "@id": "https:{{ shop.brand.logo | image_url }}"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ shop.url }}/#/schema/website/1",
+      "url": "{{ shop.url }}",
+      "name": "{{ shop.name }}",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "{{ shop.url }}/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      },
+      "publisher": {
+        "@id": "{{ shop.url }}/#/schema/organization/1"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "{{ shop.url | append: page.url }}",
+      "name": "{{ page.title }}",
+      "description": "{{ page.content | strip_html | strip | replace:'"', "'"  }}",
+      "datePublished": "{{ page.published_at }}",
+      "breadcrumb": {
+        "@id": "{{ shop.url | append: page.url }}/#\/schema\/breadcrumb"
+      },
+      "isPartOf": {
+        "@id": "{{ shop.url }}/#/schema/website/1"
+      },
+      "url": "{{ shop.url | append: page.url }}"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ shop.url | append: page.url }}/#\/schema\/breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "name": "{{ shop.name }}",
+          "item": "{{ shop.url }}",
+          "position": 1
+        },
+        {
+          "@type": "ListItem",
+          "name": "Collections",
+          "item": "{{ shop.url | append: page.url }}",
+          "position": 2
+        },
+        {
+          "@type": "ListItem",
+          "name": "{{ page.title }}",
+          "position": 3
+        }
+      ]
+    }
+ 
+  ]}
+</script>
+

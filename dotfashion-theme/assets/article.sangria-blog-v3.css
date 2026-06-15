@@ -1,0 +1,465 @@
+button#sg-zoom-toggle {
+    display: none;
+}
+
+#sg-cart-drawer {
+    z-index: 9999999999 !important;
+}
+
+div#sg-quick-view-modal > div {
+    overflow: hidden;
+}
+
+#sg-view-button {
+    cursor:pointer;
+    padding:12px;
+}
+
+button#sg-quick-add-to-cart {
+    border-radius: 20px;
+}
+
+button#sg-quick-view-close {
+    position: absolute;
+    top: 0px !important;
+    right: 0px !important;
+    color: #ffffff;
+    background-color: rgb(0 0 0);
+    height: 50px;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 24px;
+    width: 50px;
+    min-width: 50px;
+    border-radius: 50%;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 0px;
+    margin: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+}
+
+input#quick-qty {
+    width: 50px;
+    text-align: center;
+}
+
+#sg-quick-view-modal::-webkit-scrollbar {
+    display: none;
+}
+
+#sg-breadcrumb-container-wrapper{
+    display: none !important;
+}
+
+.cart-item h4 {
+    font-size: 16px !important;
+}
+
+.cart-item-image {
+    object-fit: contain !important;
+}
+
+#sg-breadcrumb-list{
+    display: none !important;
+}
+
+img#sg-shoppable-product-image {
+    object-fit: cover;
+}
+
+#sg-shoppable-product-title {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 22px !important;
+    letter-spacing: 0.05em;
+    text-align: left !important;
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+}
+
+#sg-shoppable-add-to-cart-button {
+    text-align: center;
+    width: 100%;
+    font-size: 18px;
+    margin-top: 0rem;
+    padding: 10px;
+}
+
+/* Force override of h3 styling for readability */    
+h3.text-base.font-semibold.text-gray-800.leading-tight {
+    line-height: unset !important;
+    font-size: 16px !important;
+}
+
+button#prevBtn ,button#nextBtn {
+    display: block !important;
+}
+
+#sg-shopableBlogRecoImg {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    inset: 0px;
+    color: transparent;
+}
+
+/* Remove any background color from elements with .header class */
+.header {
+    background-color: unset !important;
+}
+
+#sg-shoppable-product-card-1,
+#sg-shoppable-product-card-2,
+#sg-shoppable-product-card-3 {
+    display: flex;
+    margin: 0;
+    justify-content: center;
+    padding-top: 1rem;
+}
+
+#sg-shoppable-product-card-1.zoomed #sg-shoppable-product-title,
+#sg-shoppable-product-card-1.zoomed #sg-shoppable-regular-price,
+#sg-shoppable-product-card-1.zoomed #sg-sale-price {
+    visibility: hidden !important;
+    transition: transform 0.5s ease-in-out;
+}
+
+#sg-shoppable-product-card-2.zoomed #sg-shoppable-product-title,
+#sg-shoppable-product-card-2.zoomed #sg-shoppable-regular-price,
+#sg-shoppable-product-card-2.zoomed #sg-sale-price {
+    visibility: hidden !important;
+    transition: transform 0.5s ease-in-out;
+}
+
+#sg-shoppable-product-card-3.zoomed #sg-shoppable-product-title,
+#sg-shoppable-product-card-3.zoomed #sg-shoppable-regular-price,
+#sg-shoppable-product-card-3.zoomed #sg-sale-price {
+    visibility: hidden !important;
+    transition: transform 0.5s ease-in-out;
+}
+
+#sg-checkout-button {
+    cursor:pointer;
+}
+
+#sg-shoppable-add-to-cart-button {
+    padding-top: 1rem;
+    cursor:pointer;
+}
+
+#sg-sale-price {
+    font-size: 20px;
+}
+
+#sg-shoppable-regular-price {
+    font-size: 16px;
+}
+
+#sg-add-to-cart-label {
+    font-size: 1.25rem;
+}
+
+#sg-shoppable-product-image {
+    object-fit: contain;
+}
+
+#sg-defaultCarousel-heading {
+    padding-bottom: 0px;
+    font-size: 32px;
+    line-height: 40px;
+    color: #2a2a2a;
+}
+
+#sg-shoppable-product-title:hover {
+    text-decoration: underline;
+}
+
+/* Image container styles for zoom functionality */
+#sg-shoppable-image-wrapper {
+    position: relative;
+}
+
+#sg-defaultShopableCardWidget-image-container {
+    width: 275.33px;
+    height: 206.5px;
+}
+
+/* Apply smooth zoom transition to product images */
+#sg-shoppable-image-wrapper.zoomed img,
+#sg-shoppable-image-wrapper img {
+    transition: transform 0.5s ease-in-out;
+}
+
+/* Apply zoom-in effect on image when .zoomed is active */
+#sg-shoppable-image-wrapper.zoomed img {
+    transform: scale(1.75);
+}
+
+button:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Drawer (side cart) is hidden by default */
+#sg-cart-drawer {
+    width: 0;
+    transition: width 0.3s ease-in-out;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Show drawer when open */
+#sg-cart-drawer.open {
+    width: 400px;
+}
+
+/* Set stacking context for overlay */
+#sg-cart-overlay {
+    z-index: 40;
+}
+
+/* Show overlay when open */
+#sg-cart-overlay.open {
+    opacity: 0.5;
+    pointer-events: auto;
+}
+
+/* Layout for each product in cart */
+.cart-item {
+    display: flex;
+    padding: 2rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* Image style inside cart items */
+.cart-item-image {
+    max-width: 120px;
+    object-fit: contain !important;
+    margin-right: 1rem;
+}
+
+/* Disable scrolling when drawer is open */
+body.drawer-open {
+    overflow: hidden;
+}
+
+/* recomendation css */
+#sg-shoppable-image-wrapper {
+    position: relative;
+}
+
+#sg-defaultShopableCardWidget-image-container {
+    width: 275.33px;
+    height: 206.5px;
+}
+
+#sg-defaultShopableCardWidget-content {
+    margin-top:0px !important;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 28px;
+}
+
+#sg-bannerWithShare-shareButton {
+    display:none;
+}
+
+#sg-bannerWithPublishedDate-shareButton {
+    display:none;
+}
+
+#sg-bannerWithShare-categoryName {
+    font-weight:700;
+}
+
+.sgBlogDetailsPage ul {
+    margin-left:3rem;
+}
+
+.sg-bannerWithPublishedDate-image-container {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+}
+
+#sg-bannerWithPublishedDate-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    color: transparent;
+}
+
+#sg-breadcrumb-container-wrapper {
+    display:none;
+}
+
+#sgBlogDetailsPage {
+    max-width:1180px;
+    width:100%;
+    margin:auto;
+}
+
+/* Global Styles for Text Content */
+.link {
+    color: inherit !important;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', Helvetica;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+h2#sg-shoppable-product-title {
+    font-size: 25px;
+}
+
+/* Specific spacing for different headings */
+h1 {
+    font-size: 40px;
+    margin-top: 25px;
+}
+
+h2 {
+    font-size: 32px;
+    margin-top: 20px;
+}
+
+h3 {
+    font-size: 28px;
+    margin-top: 20px;
+}
+
+h4 {
+    font-size: 24px;
+    margin-top: 20px;
+}
+
+h5 {
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+h6 {
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+/* Paragraph Text */
+p {
+    font-family: 'Space Grotesk', Helvetica;
+    font-size: 14px;
+    color: rgba(48, 48, 48, 1);
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+/* Additional Text Styling */
+strong, b {
+    font-weight: bold;
+}
+
+em, i {
+    font-style: italic;
+}
+
+/* Spacing Between Head Tags */
+h1 + h2, h2 + h3, h3 + h4, h4 + h5, h5 + h6 {
+    margin-top: 20px;
+}
+
+/* Desktop-Specific Styles */
+#sg-bannerWithPublishedDate-title {
+    margin-bottom: 10px;
+    font-size: 40px;
+}
+
+#sg-bannerWithPublishedDate-publishedDateText {
+    font-size: 14px;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    line-height: 44px;
+}
+
+p {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: #2a2a2a;
+}
+
+h3 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 39px;
+    color: #000;
+    margin-top: 20px;
+    padding-bottom: 4px;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 16px;
+    padding-bottom: 6px;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 35px;
+        margin-top: 15px;
+    }
+
+    h2 {
+        font-size: 29px;
+        margin-top: 15px;
+    }
+
+    h3 {
+        font-size: 26px;
+        margin-top: 15px;
+    }
+
+    h4 {
+        font-size: 22px;
+        margin-top: 15px;
+    }
+
+    h5 {
+        font-size: 19px;
+        margin-top: 15px;
+    }
+
+    h6 {
+        font-size: 18px;
+        margin-top: 15px;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+    }
+}
